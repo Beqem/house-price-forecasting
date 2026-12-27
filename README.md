@@ -1,29 +1,45 @@
-# Tbilisi Residential Real Estate Price Prediction
+# Tbilisi Apartment Price Prediction
 
-An end-to-end, leak-free tabular machine learning pipeline built to predict residential apartment prices (in GEL) across Tbilisi, Georgia. 
+Predicting asking prices (GEL) of apartments in Tbilisi from real estate listings, built for a Kaggle / ISET Data Science challenge.
 
-Originally developed for the ISET Data Science / Kaggle real estate forecasting challenge, this repository refactors experimental notebook workflows into modular, reproducible Python scripts with strict out-of-fold validation.
+## Results
 
----
+**Out-of-fold MAE: 52,771 GEL** (5-fold cross-validation), against a median asking price of about 229,000 GEL.
 
-## Problem Statement & Data Challenges
+The blend weights were chosen on the same folds, so this estimate may be slightly optimistic.
 
-Predicting apartment prices in Tbilisi requires handling substantial noise inherent to user-generated real estate listings:
-* **Duplicate Listings:** Identical apartments are frequently re-posted by multiple agents or updated over time with slightly different descriptions.
-* **Currency & Entry Errors:** Sellers occasionally input USD prices into GEL fields, enter placeholder figures (`1 GEL`, `999,999,999 GEL`), or record impossible physical attributes (e.g., `0 m²` area, invalid floor numbers).
-* **High Spatial Variance:** Price per square meter shifts sharply across districts (*raions*) and proximity to transit and urban amenities.
+## Data
 
----
+4,761 training and 2,041 test listings. The main problems were:
 
-## Repository Structure
+- Missing values: about half of listings have no ceiling height, and 11% no district
+- Impossible values, such as zero or six-figure floor areas
+- Repeated listings of the same flat
 
-```text
-├── data/                   # Raw and processed datasets (gitignored)
-├── notebooks/              # Exploratory data analysis (EDA) & error diagnostics
-├── src/
-│   ├── cleaning.py         # Deduplication, price anomaly filtering, physical sanity checks
-│   ├── features.py         # Tag synonym merging, chronological proxy, POI spatial features
-│   ├── models.py           # Ridge, HistGradientBoosting, Random Forest & comps blending
-│   └── train.py            # StratifiedGroupKFold cross-validation & OOF evaluation
-├── requirements.txt
-└── README.md
+## Approach
+
+- **Cleaning:** invalid values are treated as missing, duplicates are merged and clear price errors removed from training data.
+- **Features:** size, floor, amenities, district, distance to the city centre and nearby places, and a proxy for listing date.
+- **Models:** a blend of Ridge regression, gradient boosting and random forest, combined with prices of matching flats where available.
+- **Validation:** stratified group K-fold keeps exact duplicates in the same fold, and cleaning rules are fitted on training folds only.
+
+## Next improvements
+
+- Choose blend weights with nested cross-validation
+- Reduce the gap between training and validation error
+- Group near-identical listings in the same fold
+
+## How to run
+
+The notebook `main1.ipynb` is written for Kaggle:
+
+1. Create a Kaggle notebook and upload `main1.ipynb`.
+2. Attach the `tbilisi-apartment-price-challenge` competition data.
+3. Attach the places dataset (`places-csv`).
+4. Select **Save & Run All**.
+
+Data files are not included in this repository.
+
+## Tools
+
+Python, pandas, NumPy, scikit-learn, Matplotlib

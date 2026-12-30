@@ -25,7 +25,7 @@ The learning curve covers the boosting model (one seed). It still overfits: the 
 
 ## Data
 
-4,761 training and 2,041 test listings, with missing values, impossible values and repeated listings. `data/places.csv` lists locations of metro stations, parks, schools and other places, provided by a teammate.
+4,761 training and 2,041 test listings, with missing values, impossible values and repeated listings. Nearby-place features had a negligible effect: MAE was 51,909 GEL with them and 51,933 GEL without. The place file is not included; `train.py` runs without it.
 
 ## Approach
 
@@ -42,7 +42,7 @@ The learning curve covers the boosting model (one seed). It still overfits: the 
 ## How to run
 
 1. `pip install -r requirements.txt`
-2. Put `train.json`, `test.json` and `places.csv` in a `data/` folder.
+2. Put `train.json` and `test.json` in a `data/` folder.
 3. Run `python train.py`. Results are saved in `outputs/`.
 
 `tbilisi_price_model.ipynb` contains the exploration and diagnostics.

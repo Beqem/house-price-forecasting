@@ -1,4 +1,4 @@
-# Tbilisi Apartment Price Prediction Team Project
+# Tbilisi Apartment Price Prediction
 
 Predicting asking prices (GEL) of apartments in Tbilisi from real estate listings, built for a Kaggle / ISET Data Science challenge.
 

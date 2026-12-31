@@ -1,5 +1,5 @@
-numpy
-pandas
-scikit-learn>=1.4
-matplotlib>=3.10
-jupyter
+numpy==2.5.3
+pandas==2.3.3
+scikit-learn==1.9.1
+matplotlib==3.11.2
+jupyter==1.1.1

@@ -45,7 +45,7 @@ The learning curve covers the boosting model (one seed). It still overfits: the 
 2. Put `train.json` and `test.json` in a `data/` folder.
 3. Run `python train.py`. Results are saved in `outputs/`.
 
-`tbilisi_price_model.ipynb` contains the exploration and diagnostics.
+`tbilisi_price_model.ipynb` contains the exploration and diagnostics. Unlike `train.py`, it requires `places.csv`
 
 ## Tools
 
